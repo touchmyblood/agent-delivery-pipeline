@@ -1,0 +1,17 @@
+{
+  "_note": "USD per million tokens, Anthropic first-party API list prices. Cache writes: 5-minute TTL 1.25x input, 1-hour TTL 2x input. A subscription plan is billed differently: cost_usd is API-equivalent, for comparison only. null = not priced (left out of cost_usd).",
+  "source": "API-equivalent price assumptions captured for this snapshot; verify prices before reuse.",
+  "as_of": "2026-12-03",
+  "models": {
+    "claude-opus-5-5":   {"input": 4.0,  "cache_write_5m": 5.0,   "cache_write_1h": 8.0,  "cache_read": 0.20, "output": 20.0},
+    "claude-opus-5":     {"input": 5.0,  "cache_write_5m": 6.25,  "cache_write_1h": 10.0, "cache_read": 0.50, "output": 25.0},
+    "claude-opus-4-8":   {"input": 5.0,  "cache_write_5m": 6.25,  "cache_write_1h": 10.0, "cache_read": 0.50, "output": 25.0},
+    "claude-sonnet-5-5": {"input": 2.0,  "cache_write_5m": 2.5,   "cache_write_1h": 4.0,  "cache_read": 0.10, "output": 10.0},
+    "claude-sonnet-5":   {"input": 2.0,  "cache_write_5m": 2.5,   "cache_write_1h": 4.0,  "cache_read": 0.20, "output": 10.0},
+    "claude-haiku-5-5":  {"input": 0.10, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01, "output": 0.50},
+    "claude-fable-5-2":  {"input": 8.0,  "cache_write_5m": 10.0,  "cache_write_1h": 16.0, "cache_read": 0.20, "output": 40.0},
+    "gpt-6.2-sol":   null,
+    "gpt-6.2-astra": null,
+    "gpt-6.1-sol":   null
+  }
+}

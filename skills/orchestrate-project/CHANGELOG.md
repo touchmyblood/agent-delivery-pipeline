@@ -1,0 +1,125 @@
+# orchestrate-project changelog
+
+This public history preserves version dates and process changes. Private run names, original issue and PR numbers, incident dates, and environment-specific security failures are omitted. Measurements of the pipeline itself (agent time, tokens, review rounds, findings kept) are real. Full incident records remain private.
+
+- **v0.21 (2026-12-08)** — outside review of the exported skills:
+  - Gate locks last for the gate's lifetime: a fixed 4-hour hold had expired mid-gate. The hold creates its marker under the locks and acknowledges acquisition before dispatch; recovery checks for abandoned holds.
+  - PRs sharing a gate merge back to back. Dependent changes ship as one PR; partial batches require verification or recovery, including a new migration where necessary.
+  - The optional cross-model lens may fail without invalidating the other lenses. Other failed required lenses leave the round incomplete.
+  - A documented shortcut still receives scrutiny when its assumptions are wrong or it breaks an invariant.
+  - Copied review reports fall back to issue-based attribution, warning when attribution is ambiguous. Clean reviews record zeros; reported round numbers improve round counting.
+  - The public snapshot generalizes deployment procedures and historical incidents. Numbered examples are synthetic; generated metrics remain private.
+- **v0.20 (2026-12-04)** — review evidence and merge verification:
+  - Reserve the cross-model lens for large changes and independently verify its findings: on one batch, 1 of its 13 blocking findings held up.
+  - Save complete review hand-backs, including fenced JSON, and verify reported commits exist.
+  - Merge only after checking CI for the exact commit. Preserve command exit status instead of relying on the last program in a pipeline.
+  - Verify reported visual bugs at the affected viewport before marking them unreproduced.
+  - Warn about missing report attribution and missing size classifications.
+- **v0.19 (2026-12-03)** — focused review and measurement, from the previous run's numbers (121 agent-hours over 21 PRs: device gates 39%, fix rounds 26%, building 20%, review 15%; fix rounds took longer than building in 11 PRs; 2.3 review rounds on average; 20M tokens unattributed):
+  - Add `orch-review`: review-only, diff-selected lenses, reviewer constraints, severity levels, and structured findings.
+  - Classify PRs by size and compare metrics within each size class.
+  - Trial different implementation and review engines by role; record model and effort.
+  - Allow independent small or medium PRs to share an integration gate.
+  - Add per-PR time, token, cost, finding, gate, and escaped-bug metrics with trends by version and model mix.
+  - Require a round-0 self-check and evidence for each invariant before implementer hand-back.
+  - Document repository guidance for non-default agent engines.
+- **v0.18 (2026-12-03)** — gate coordination:
+  - Hold shared-resource locks across the whole gate; prevent concurrent database writes.
+  - Make visual baselines deterministic even with local seeded data.
+  - Refresh build caches and development processes as needed, and account for application cache lifetimes.
+  - Check execution logs for new tests (tests that had never run cost one PR three extra gate rounds); preserve complete failure evidence before rerunning.
+  - Avoid shared stash state, preserve migration transaction semantics, and use stable mobile selectors.
+- **v0.17 (2026-12-02)** — integration discipline:
+  - Ship server-enforced rules alongside the corresponding server changes.
+  - Coordinate gates through an explicit marker and check dependency advisories before publishing changes.
+  - Derive screenshot states from code and preserve original failure artifacts.
+  - Require relevant verification evidence for hotfixes.
+- **v0.16 (2026-11-29)** — database ownership and review scope:
+  - Extend intake to counts, access termination, and account deletion.
+  - Permit explicitly delegated local migrations only while shared resources are available; report applied definitions and grants. One milestone had applied migrations 11 times through hand-offs, each a resume of a 400–780k-token agent.
+  - Verify feature flags in every relevant test process and reopen recurring flakes.
+  - Require every named milestone check and permit a single unchanged milestone gate to satisfy both scopes.
+  - Prohibit schema-changing review probes on the shared database.
+  - Consolidate low-priority follow-ups and discard findings without impact.
+  - Review migrations before hand-back (one fix round grew five extra migrations without it) and keep attribution focused on the work an agent actually performed.
+- **v0.15 (2026-11-25)** — demonstration and review boundaries:
+  - Assign shared development-process ownership to the orchestrator and gate only after the final change.
+  - Use focused later reviews and stop after three rounds pending an owner decision (one change had run five).
+  - Prepare and verify demonstration data and scripts; audit cross-issue invariants before the demonstration.
+  - Test seed SQL against the database.
+- **v0.14 (2026-11-24)** — explicit hand-offs:
+  - Decide each follow-up bundle item at intake and move unfinished items into explicit follow-ups.
+  - Reserve fixture ranges against current branches, not stale notes.
+  - Load orchestration rules before dispatch and check local prerequisites after interruption.
+  - Make device briefs enumerate all required runs and screenshots.
+  - Separate review from fixing and avoid repeating preflight work without cause: review had taken as many agent-minutes as building over four milestones.
+  - Preserve owner demonstration holds and stable mobile navigation behavior.
+- **v0.13 (2026-11-19)** — access lifecycle and test sensitivity:
+  - Ask what each party retains after access ends and what historical records show.
+  - Permit code-only building beside device work while heavy checks wait for the locks.
+  - Return review findings as messages for the orchestrator to save.
+  - Mutation-check every named guard; sampled checks are insufficient (three tests that could not fail survived a four-mutant sample).
+- **v0.12 (2026-11-18)** — visibility and reproducibility:
+  - Specify whether copied display values follow their source's current visibility.
+  - Quote settled decisions rather than paraphrasing them in briefs.
+  - Fix shared-database test interference at its source.
+  - Enumerate completed device checks and visually inspect every required screenshot.
+  - Avoid broad locks and physical-row-order assumptions in database tests.
+- **v0.11 (2026-11-17)** — resource limits and review evidence:
+  - Run device gates without competing heavy work and bound implementer fan-out.
+  - Select model tiers according to the work's risk and complexity: a smaller model's trial on a leaf UI issue drew no blocking or should-fix findings and no fix round, at a third of the larger model's tokens.
+  - Review re-created functions against all concurrent changes.
+  - Require precise refusal-state screenshots and attribute agents to their own PRs.
+  - Preserve hooks, verify least-privileged roles, and update tests when labels or selectors change.
+  - Require passing tests and demonstrated regression sensitivity on supported execution environments.
+- **v0.10 (2026-11-16)** — merge-order planning:
+  - Number migrations in planned merge order and reserve resources before dispatch.
+  - Provision approved development configuration and generate platform types in each checkout.
+  - Account for locally applied migrations from other branches during integration testing.
+  - Add mobile flow coverage manually for database-only changes.
+- **v0.9 (2026-11-16)** — proportional device gates:
+  - Separate scoped PR gates from complete milestone gates: device gates had been 43–47% of agent-minutes over two milestones.
+  - Keep milestones out of release until their full gate passes.
+  - Attribute every agent by issue or milestone and measure gate cost.
+- **v0.8 (2026-11-16)** — reusable rules and invariants:
+  - Move implementer rules and history into supporting files; merge or remove rules as new ones are added.
+  - Add money-reporting questions and a cross-issue invariants file.
+  - Group PRs deliberately and serialize shared device work.
+  - Preserve resumable state and bound agent polling and context growth: under 1% of tokens were output, and the orchestrator's re-read history reached about 500k tokens a turn.
+  - Define model roles, propagate reviewer constraints, and check re-created functions before merge.
+- **v0.7 (2026-11-14)** — realistic validation:
+  - Validate owner procedures with safe dummy configuration and distinguish sandbox from live services.
+  - Clarify consent and directional blocking requirements.
+  - Assert layout geometry and live updates; check the impact of seed changes.
+  - Use deterministic visual baselines and investigate flakes at first sighting.
+  - Audit suspension and access windows; merge parallel migrations in order.
+- **v0.6 (2026-11-13)** — lifecycle coordination:
+  - Plan owner-controlled data operations and verify ambiguous external-tool outcomes before retrying.
+  - Refresh development processes and gate after the final review.
+  - Bound database probes and inspect lock order when fixes add locking behavior.
+  - Record database, application, and endpoint verification evidence after deployment.
+- **v0.5 (2026-11-13)** — authorization and test fidelity:
+  - Specify directional blocking behavior and recover local migration mismatches safely.
+  - Preserve checks in mocks, honor rate-limit results, and re-check authority when used.
+  - Keep privacy exceptions scoped and serialize automatic saves.
+  - Prove assertions can fail; review project-wide invariants across every route and RPC.
+  - Re-check the target branch before publishing migrations.
+- **v0.4 (2026-11-12)** — explicit permissions and recovery:
+  - Document owner-granted merge authority and required gate evidence.
+  - Keep PR descriptions in saved artifacts and make worktree hooks reliable.
+  - Respect refused configuration operations and recover interrupted work from a resume card.
+  - Use stable mobile selectors, realistic API fakes, and complete rate-limit checks.
+- **v0.3 (2026-11-09)** — staged release checks:
+  - Wait for CI by commit and clarify owner-controlled merges.
+  - Specify list exclusions and use read-only remote database access.
+  - Test database-dependent behavior through the application's query interface.
+  - Scope device checks to the change, document deployment order, and report differences from the approved design.
+- **v0.2.1 (2026-11-09)** — execution consistency:
+  - Cap test workers, pin the development runtime, and check component accessibility.
+- **v0.2 (2026-11-08)** — visibility and environment preparation:
+  - Specify who sees each screen value and enforce privacy rules at the database layer.
+  - Provision approved development configuration and write briefs from the target branch.
+  - Review downstream event consumers and seed impacts.
+  - Run each new end-to-end test before review and assess fixes at the depth they require.
+- **v0.1 (2026-11-08)** — initial workflow:
+  - Establish roles, dependency planning, shared-resource ownership, independent review, verification gates, and retrospectives.
